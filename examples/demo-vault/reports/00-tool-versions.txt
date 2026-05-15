@@ -1,0 +1,20 @@
+===== Smart Contract Audit Toolkit =====
+
+[SAST]
+  Slither:  0.11.5
+  Mythril:  Mythril version v0.24.8
+  Aderyn:   aderyn 0.1.9
+  Solhint:  6.2.1
+
+[Framework]
+  Forge:    forge Version: 1.7.1
+  Solc:     Version: 0.8.24+commit.e11b9ed9.Linux.g++
+
+[Fuzzing & FV]
+  Medusa:   medusa version 1.5.1
+  Halmos:   halmos 0.3.3
+  Echidna:  
+
+[Visualization]
+  Surya:    0.4.13
+  sol2uml:  2.5.26

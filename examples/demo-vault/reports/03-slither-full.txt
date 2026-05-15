@@ -1,0 +1,66 @@
+'forge clean' running (wd: /home/cvr_27_test/audit-toolkit/examples/demo-vault)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /home/cvr_27_test/audit-toolkit/examples/demo-vault)
+INFO:Detectors:
+Detector: arbitrary-send-eth
+VulnerableVault.adminWithdraw(uint256) (src/VulnerableVault.sol#59-63) sends eth to arbitrary user
+	Dangerous calls:
+	- address(msg.sender).transfer(amount) (src/VulnerableVault.sol#62)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#functions-that-send-ether-to-arbitrary-destinations
+INFO:Detectors:
+Detector: weak-prng
+VulnerableVault.lottery() (src/VulnerableVault.sol#80-87) uses a weak PRNG: "uint256(keccak256(bytes)(abi.encode(block.timestamp,block.prevrandao,msg.sender))) % 100 (src/VulnerableVault.sol#82-86)" 
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#weak-PRNG
+INFO:Detectors:
+Detector: reentrancy-eth
+Reentrancy in VulnerableVault.withdraw() (src/VulnerableVault.sol#41-53):
+	External calls:
+	- (sent,None) = msg.sender.call{value: bal}() (src/VulnerableVault.sol#46)
+	State variables written after the call(s):
+	- balances[msg.sender] = 0 (src/VulnerableVault.sol#49)
+	VulnerableVault.balances (src/VulnerableVault.sol#18) can be used in cross function reentrancies:
+	- VulnerableVault.balances (src/VulnerableVault.sol#18)
+	- VulnerableVault.deposit() (src/VulnerableVault.sol#31-35)
+	- VulnerableVault.getBalance(address) (src/VulnerableVault.sol#122-124)
+	- VulnerableVault.receive() (src/VulnerableVault.sol#126-129)
+	- VulnerableVault.withdraw() (src/VulnerableVault.sol#41-53)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-1
+INFO:Detectors:
+Detector: tx-origin
+VulnerableVault.adminWithdraw(uint256) (src/VulnerableVault.sol#59-63) uses tx.origin for authorization: require(bool,string)(tx.origin == owner,Not owner) (src/VulnerableVault.sol#61)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#dangerous-usage-of-txorigin
+INFO:Detectors:
+Detector: unchecked-lowlevel
+VulnerableVault.sendBonus(address,uint256) (src/VulnerableVault.sol#69-74) ignores return value by recipient.call{value: amount}() (src/VulnerableVault.sol#73)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#unchecked-low-level-calls
+INFO:Detectors:
+Detector: missing-zero-check
+VulnerableVault.sendBonus(address,uint256).recipient (src/VulnerableVault.sol#69) lacks a zero-check on :
+		- recipient.call{value: amount}() (src/VulnerableVault.sol#73)
+VulnerableVault.transferOwnership(address).newOwner (src/VulnerableVault.sol#93) lacks a zero-check on :
+		- owner = newOwner (src/VulnerableVault.sol#98)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#missing-zero-address-validation
+INFO:Detectors:
+Detector: reentrancy-benign
+Reentrancy in VulnerableVault.withdraw() (src/VulnerableVault.sol#41-53):
+	External calls:
+	- (sent,None) = msg.sender.call{value: bal}() (src/VulnerableVault.sol#46)
+	State variables written after the call(s):
+	- totalSupply -= bal (src/VulnerableVault.sol#50)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-3
+INFO:Detectors:
+Detector: reentrancy-events
+Reentrancy in VulnerableVault.withdraw() (src/VulnerableVault.sol#41-53):
+	External calls:
+	- (sent,None) = msg.sender.call{value: bal}() (src/VulnerableVault.sol#46)
+	Event emitted after the call(s):
+	- Withdraw(msg.sender,bal) (src/VulnerableVault.sol#52)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#reentrancy-vulnerabilities-4
+INFO:Detectors:
+Detector: low-level-calls
+Low level call in VulnerableVault.withdraw() (src/VulnerableVault.sol#41-53):
+	- (sent,None) = msg.sender.call{value: bal}() (src/VulnerableVault.sol#46)
+Low level call in VulnerableVault.sendBonus(address,uint256) (src/VulnerableVault.sol#69-74):
+	- recipient.call{value: amount}() (src/VulnerableVault.sol#73)
+Reference: https://github.com/crytic/slither/wiki/Detector-Documentation#low-level-calls
+INFO:Slither:. analyzed (1 contracts with 101 detectors), 11 result(s) found

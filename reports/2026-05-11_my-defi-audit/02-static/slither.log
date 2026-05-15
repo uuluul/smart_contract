@@ -1,0 +1,30 @@
+Traceback (most recent call last):
+  File "/home/cvr_27_test/.local/bin/slither", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/cvr_27_test/.local/share/pipx/venvs/slither-analyzer/lib/python3.14/site-packages/slither/__main__.py", line 760, in main
+    main_impl(all_detector_classes=detectors, all_printer_classes=printers)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cvr_27_test/.local/share/pipx/venvs/slither-analyzer/lib/python3.14/site-packages/slither/__main__.py", line 865, in main_impl
+    ) = process_all(filename, args, detector_classes, printer_classes)
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cvr_27_test/.local/share/pipx/venvs/slither-analyzer/lib/python3.14/site-packages/slither/__main__.py", line 95, in process_all
+    compilations = compile_all(target, **vars(args))
+  File "/home/cvr_27_test/.local/share/pipx/venvs/slither-analyzer/lib/python3.14/site-packages/crytic_compile/crytic_compile.py", line 749, in compile_all
+    raise ValueError(f"{str(target)} is not a file or directory.")
+ValueError: /home/cvr_27_test/my-defi-project is not a file or directory.
+Traceback (most recent call last):
+  File "/home/cvr_27_test/.local/bin/slither", line 6, in <module>
+    sys.exit(main())
+             ~~~~^^
+  File "/home/cvr_27_test/.local/share/pipx/venvs/slither-analyzer/lib/python3.14/site-packages/slither/__main__.py", line 760, in main
+    main_impl(all_detector_classes=detectors, all_printer_classes=printers)
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cvr_27_test/.local/share/pipx/venvs/slither-analyzer/lib/python3.14/site-packages/slither/__main__.py", line 865, in main_impl
+    ) = process_all(filename, args, detector_classes, printer_classes)
+        ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/cvr_27_test/.local/share/pipx/venvs/slither-analyzer/lib/python3.14/site-packages/slither/__main__.py", line 95, in process_all
+    compilations = compile_all(target, **vars(args))
+  File "/home/cvr_27_test/.local/share/pipx/venvs/slither-analyzer/lib/python3.14/site-packages/crytic_compile/crytic_compile.py", line 749, in compile_all
+    raise ValueError(f"{str(target)} is not a file or directory.")
+ValueError: /home/cvr_27_test/my-defi-project is not a file or directory.

@@ -1,0 +1,16 @@
+ +  VulnerableVault 
+    - [32m[Pub][39m [90m<Constructor>[39m[31m #[39m
+    - [34m[Ext][39m deposit[33m ($)[39m
+    - [34m[Ext][39m withdraw[31m #[39m
+    - [34m[Ext][39m adminWithdraw[31m #[39m
+    - [34m[Ext][39m sendBonus[31m #[39m
+    - [34m[Ext][39m lottery
+    - [34m[Ext][39m transferOwnership[31m #[39m
+    - [34m[Ext][39m emergencyReset[31m #[39m
+    - [34m[Ext][39m getBalance
+    - [34m[Ext][39m [90m<Receive Ether>[39m[33m ($)[39m
+
+
+[33m ($)[39m = payable function
+[31m #[39m = non-constant function
+  

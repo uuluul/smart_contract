@@ -1,0 +1,1 @@
+./scripts/02-static-analysis.sh: line 61: cd: /home/cvr_27_test/my-defi-project: No such file or directory

@@ -1,0 +1,21 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/VulnerableVault.t.sol:TriggerBusinessLogicBug
+[PASS] test_emergencyResetBreaksInvariant() (gas: 15918)
+Traces:
+  [20718] TriggerBusinessLogicBug::test_emergencyResetBreaksInvariant()
+    ├─ [2306] VulnerableVault::totalSupply() [staticcall]
+    │   └─ ← [Return] 5000000000000000000 [5e18]
+    ├─ [306] VulnerableVault::totalSupply() [staticcall]
+    │   └─ ← [Return] 5000000000000000000 [5e18]
+    ├─ [5189] VulnerableVault::emergencyReset()
+    │   └─ ← [Stop]
+    ├─ [306] VulnerableVault::totalSupply() [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2553] VulnerableVault::balances(0x00000000000000000000000000000000000A11cE) [staticcall]
+    │   └─ ← [Return] 5000000000000000000 [5e18]
+    └─ ← [Stop]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 24.71ms (628.16µs CPU time)
+
+Ran 1 test suite in 225.95ms (24.71ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

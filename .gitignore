@@ -1,0 +1,17 @@
+
+# Audit targets (clone separately)
+targets/
+
+# Foundry / Solidity 編譯產物
+out/
+cache/
+broadcast/
+
+# Foundry 函式庫(別人的 repo)
+lib/
+
+# 奇怪的檔案
+&1
+
+# Audit targets (clone separately)
+targets/

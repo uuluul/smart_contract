@@ -1,0 +1,9 @@
+No files changed, compilation skipped
+warning[unchecked-call]: Low-level calls should check the success return value
+   ╭▸ src/VulnerableVault.sol:73:9
+   │
+73 │         recipient.call{value: amount}("");
+   │         ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+   │
+   ╰ help: https://book.getfoundry.sh/reference/forge/forge-lint#unchecked-call
+

@@ -1,0 +1,21 @@
+'forge clean' running (wd: /home/cvr_27_test/audit-toolkit/examples/demo-vault)
+'forge config --json' running
+'forge build --build-info --skip ./test/** ./script/** --force' running (wd: /home/cvr_27_test/audit-toolkit/examples/demo-vault)
+INFO:Printers:
+Compiled with Foundry
+Total number of contracts in source files: 1
+Source lines of code (SLOC) in source files: 57
+Number of  assembly lines: 0
+Number of optimization issues: 0
+Number of informational issues: 2
+Number of low issues: 4
+Number of medium issues: 2
+Number of high issues: 3
+
++-----------------+-------------+------+------------+--------------+-------------+
+| Name            | # functions | ERCS | ERC20 info | Complex code | Features    |
++-----------------+-------------+------+------------+--------------+-------------+
+| VulnerableVault | 10          |      |            | No           | Receive ETH |
+|                 |             |      |            |              | Send ETH    |
++-----------------+-------------+------+------------+--------------+-------------+
+INFO:Slither:. analyzed (1 contracts)
